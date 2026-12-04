@@ -136,6 +136,15 @@ internal fun TvShell(
         val onTabRoot = currentRoute in TvTab.entries.map { it.route } ||
             currentRoute?.startsWith("${TvRoutes.Search}?") == true
 
+        // the module pages are the phone's own: they get the whole screen, and the remote goes into them
+        val onModulePage = currentRoute?.startsWith("module") == true
+        LaunchedEffect(currentRoute) {
+            if (onModulePage) {
+                withFrameNanos { }
+                runCatching { appFocus.requestFocus() }
+            }
+        }
+
         var playerWasOpen by remember { mutableStateOf(false) }
         LaunchedEffect(sheet.isDismissed) {
             if (sheet.isDismissed && playerWasOpen) runCatching { appFocus.requestFocus() }
@@ -206,7 +215,7 @@ internal fun TvShell(
                         BackHandler(enabled = onTabRoot && !railHasFocus && sheet.isDismissed && menuFor == null) {
                             runCatching { railFocus.requestFocus() }
                         }
-                        TvChromeLayer(
+                        if (!onModulePage) TvChromeLayer(
                             player = player,
                             profile = profile,
                             railFocus = railFocus,

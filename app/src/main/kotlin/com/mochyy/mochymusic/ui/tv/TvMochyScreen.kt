@@ -50,6 +50,8 @@ import com.mochyy.mochymusic.link.tv.TvProfile
 import com.mochyy.mochymusic.link.tv.TvProfiles
 import com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState
 import com.mochyy.mochymusic.ui.screens.donate.showDonateSheet
+import com.mochyy.mochymusic.ui.screens.settings.modules.ModuleBrowserRoute
+import com.mochyy.mochymusic.ui.screens.settings.modules.ModulesRoute
 import com.mochyy.mochymusic.ui.screens.update.rememberUpdateState
 import com.mochyy.mochymusic.ui.screens.update.showUpdateSheet
 
@@ -85,6 +87,12 @@ internal fun TvMochyScreen(profile: TvProfile) {
             stringResource(if (phoneControl) R.string.tv_on else R.string.tv_off),
             R.drawable.sync,
         ) { TvControl.setAllowed(!phoneControl) },
+        TvMochyTile("modules", stringResource(R.string.settings_modules_category), stringResource(R.string.tv_mochy_modules_detail), R.drawable.library_add) {
+            actions.navController.navigate(ModulesRoute)
+        },
+        TvMochyTile("module_store", stringResource(R.string.settings_module_store), stringResource(R.string.tv_mochy_module_store_detail), R.drawable.puzzle) {
+            actions.navController.navigate(ModuleBrowserRoute)
+        },
         TvMochyTile("updates", stringResource(R.string.tv_mochy_updates), stringResource(R.string.tv_mochy_version, BuildConfig.VERSION_NAME), R.drawable.sync) {
             popup.showUpdateSheet(updateState)
         },
